@@ -1,0 +1,9 @@
+build/
+dist/
+*.so
+!packaging/nextui/libs/*
+*.obb
+*.apk
+*.ppm
+log.txt
+data/
