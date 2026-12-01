@@ -1,10 +1,11 @@
 name: build
 
+# Every push builds the NextUI package. When VERSION on main names a version that has
+# no release yet, the package is published as a new GitHub release (tag v<VERSION>).
 on:
   push:
   pull_request:
-  release:
-    types: [published]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -23,8 +24,20 @@ jobs:
         with:
           name: LEGO-Ninjago-Tournament-NextUI-h700
           path: dist/*.zip
-      - name: Attach to release
-        if: github.event_name == 'release'
+      - name: Publish release for a new VERSION
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" dist/*.zip --clobber
+        run: |
+          TAG="v$(tr -d ' \n' < VERSION)"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists, nothing to publish."
+            exit 0
+          fi
+          NOTES=""
+          [ -f "release-notes/$TAG.md" ] && NOTES="release-notes/$TAG.md"
+          if [ -n "$NOTES" ]; then
+            gh release create "$TAG" dist/*.zip --target "$GITHUB_SHA" --title "$TAG" --notes-file "$NOTES"
+          else
+            gh release create "$TAG" dist/*.zip --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+          fi

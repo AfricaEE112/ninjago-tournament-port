@@ -121,7 +121,9 @@ builds an ARM binary with a fake SDL/GL for `qemu-arm`. Useful environment varia
 `NINJAGO_WINDOWED`, `NINJAGO_FRAMES`, `NINJAGO_SHOT_EVERY`, `NINJAGO_SCRIPT`
 (scripted input, e.g. `"4300 tap 360 430; 7600 pad 14 1"`), `NINJAGO_AUDIO_DUMP`.
 
-GitHub Actions builds the package on every push and attaches it to releases.
+GitHub Actions builds the package on every push. To publish a release, bump `VERSION`
+(optionally add `release-notes/v<version>.md`) and push to `main`: the workflow creates the
+`v<version>` tag and release with the zip attached.
 
 ## Credits
 

@@ -2,7 +2,7 @@
 # Builds dist/LEGO-Ninjago-Tournament-NextUI-h700.zip (extract to the root of the NextUI SD card)
 set -e
 cd "$(dirname "$0")/.."
-VERSION=$(git describe --tags --always 2>/dev/null || echo dev)
+VERSION="v$(cat VERSION 2>/dev/null || echo dev)"
 STAGE=build/stage
 PAK="$STAGE/Tools/h700/LEGO Ninjago.pak"
 rm -rf "$STAGE"
